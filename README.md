@@ -1,6 +1,6 @@
-# Marp Theme for Science Tokyo
+# 東京科学大学（Science Tokyo）のMarpテーマ
 
-Science Tokyoの16:9 PowerPointテンプレートを参照して作成した、Marp用のテーマとスターターデッキです。公式テンプレートの濃紺・サブカラー、游ゴシック、斜めのグラフィック、ロゴ配置をMarp向けに整理しています。
+東京科学大学（Science Tokyo）のデザインシステムで公開されている[パワーポイントテンプレート](https://design-system.isct.ac.jp/ja/application/powerpoint-templates)を参照して作成した、非公式のMarp用テーマとスターターデッキです。公式テンプレートの濃紺・サブカラー、游ゴシック、斜めのグラフィック、ロゴ配置をMarp向けに整理しています。
 
 ## 使い方
 
