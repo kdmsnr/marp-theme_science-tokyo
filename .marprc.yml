@@ -1,0 +1,7 @@
+allowLocalFiles: true
+html: true
+themeSet: ./themes
+options:
+  looseYAML: false
+  markdown:
+    breaks: false

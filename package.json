@@ -1,0 +1,20 @@
+{
+  "name": "marp-theme-science-tokyo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Marp theme and starter deck based on the Science Tokyo 16:9 presentation template.",
+  "scripts": {
+    "dev": "marp --server .",
+    "preview": "marp sample.md --preview",
+    "build": "marp sample.md --output dist/sample.html && node scripts/copy-assets.mjs",
+    "build:pdf": "marp sample.md --pdf --output dist/sample.pdf",
+    "build:pptx": "marp sample.md --pptx --output dist/sample.pptx",
+    "build:images": "marp sample.md --images png --output dist/sample.png"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.5.0"
+  }
+}

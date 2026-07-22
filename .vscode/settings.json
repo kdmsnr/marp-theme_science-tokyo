@@ -1,0 +1,6 @@
+{
+  "markdown.marp.themes": [
+    "./themes/science-tokyo.css"
+  ],
+  "markdown.marp.enableHtml": true
+}

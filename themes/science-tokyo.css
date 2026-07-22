@@ -1,0 +1,602 @@
+/* @theme science-tokyo */
+/* @auto-scaling true */
+
+@import "default";
+
+:root {
+  --st-font-gothic-regular: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
+  --st-font-gothic-medium: "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
+  --st-font-gothic-bold: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
+  --st-navy: #1c3077;
+  --st-navy-text: #1c3177;
+  --st-blue: #7f96c2;
+  --st-blue-pale: #dce2ed;
+  --st-blue-faint: #edf0f6;
+  --st-black: #111111;
+  --st-gray: #707070;
+  --st-red: #e97979;
+  --st-orange: #f8a088;
+  --st-yellow: #edc669;
+  --st-green: #81bd5f;
+  --st-teal: #59a36c;
+}
+
+section {
+  box-sizing: border-box;
+  width: 1280px;
+  height: 720px;
+  align-content: flex-start;
+  justify-content: flex-start;
+  padding: 28px 64px 64px 20px;
+  color: var(--st-black);
+  background-color: #ffffff;
+  background-image: url("./assets/science-tokyo-logo.png");
+  background-repeat: no-repeat;
+  background-position: right 35px top 23px;
+  background-size: 227px 46px;
+  box-shadow: inset -11px 0 var(--st-blue);
+  font-family: var(--st-font-gothic-medium);
+  font-size: 18pt;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+section::before {
+  display: none;
+}
+
+section::after {
+  position: absolute;
+  right: 18px;
+  bottom: 6px;
+  min-width: 2ch;
+  padding: 0;
+  color: var(--st-navy);
+  font-family: var(--st-font-gothic-regular);
+  font-size: 18pt;
+  font-weight: 400;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+  content: attr(data-marpit-pagination);
+}
+
+section > :is(h1, h2):first-child {
+  max-width: 900px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+h1,
+h2 {
+  margin: 0 0 30px;
+  color: var(--st-navy-text);
+  font-size: 36pt;
+}
+
+h3 {
+  margin: 18px 0 10px;
+  color: var(--st-navy-text);
+  font-size: 24pt;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+ul,
+ol {
+  margin: 12px 0 0;
+  padding-left: 1.35em;
+}
+
+li {
+  margin: 0.28em 0;
+}
+
+li::marker,
+strong {
+  color: var(--st-navy-text);
+}
+
+strong,
+b,
+.bold {
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+}
+
+a {
+  color: var(--st-navy-text);
+  text-decoration-color: var(--st-navy-text);
+  text-underline-offset: 0.15em;
+}
+
+code {
+  font-family: var(--st-font-gothic-medium);
+  font-weight: 500;
+  border-radius: 4px;
+  background: var(--st-blue-faint);
+  color: var(--st-navy-text);
+  font-size: 0.86em;
+}
+
+pre {
+  font-family: var(--st-font-gothic-medium);
+  font-weight: 500;
+  border-left: 8px solid var(--st-blue);
+  border-radius: 0;
+  background: #f6f7fa;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+blockquote {
+  margin: 28px 0;
+  padding: 20px 28px;
+  border: 0;
+  border-left: 10px solid var(--st-blue);
+  background: var(--st-blue-faint);
+  color: var(--st-navy-text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18pt;
+}
+
+th {
+  background: var(--st-navy);
+  color: #ffffff;
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+}
+
+td,
+th {
+  padding: 10px 14px;
+  border: 1px solid var(--st-blue);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--st-blue-faint);
+}
+
+footer {
+  position: absolute;
+  right: 58px;
+  bottom: 11px;
+  left: 64px;
+  color: var(--st-gray);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* コンテンツ A〜D（指定なしは content-a と同じ） */
+section.content-a {
+  background-image: url("./assets/science-tokyo-logo.png");
+  box-shadow: inset -11px 0 var(--st-blue);
+}
+
+section:is(.content-b, .content-d) {
+  background-image: url("./assets/science-tokyo-logo-stacked.png");
+  background-position: right 35px top 23px;
+  background-size: 143px 68px;
+}
+
+section.content-b {
+  box-shadow: inset -11px 0 var(--st-blue);
+}
+
+section.content-c {
+  background-image: url("./assets/science-tokyo-logo.png");
+  box-shadow: inset 0 9px var(--st-blue);
+}
+
+section.content-d {
+  box-shadow: inset 0 9px var(--st-blue);
+}
+
+/* 表紙 A〜D（title は title-a の互換エイリアス） */
+section:is(.title, .title-a, .title-b, .title-c, .title-d) {
+  align-content: flex-start;
+  justify-content: flex-start;
+  background-repeat: no-repeat, no-repeat;
+  box-shadow: none;
+}
+
+section:is(.title, .title-a, .title-b, .title-c, .title-d)::after,
+section:is(.title, .title-a, .title-b, .title-c, .title-d) footer {
+  display: none;
+}
+
+section:is(.title, .title-a, .title-b, .title-c, .title-d) :is(h1, h2) {
+  margin: 0;
+  font-size: 40pt;
+}
+
+section:is(.title, .title-a, .title-b, .title-c, .title-d) :is(.name, .affiliation) {
+  max-width: 670px;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+}
+
+section:is(.title, .title-a, .title-b, .title-c, .title-d) .name {
+  margin-top: 24px;
+  font-size: 18pt;
+  line-height: 1.35;
+}
+
+section:is(.title, .title-a, .title-b, .title-c, .title-d) .affiliation {
+  margin-top: 20px;
+  font-size: 16pt;
+  line-height: 1.4;
+}
+
+section:is(.title, .title-a, .title-b, .title-c, .title-d) .event {
+  position: absolute;
+  margin: 0;
+  font-family: var(--st-font-gothic-bold);
+  font-size: 14pt;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 表紙 A */
+section:is(.title, .title-a) {
+  padding: 126px 80px 72px 127px;
+  color: #ffffff;
+  background-color: var(--st-navy);
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/title-background.jpg");
+  background-position: right 35px bottom 151px, center;
+  background-size: 298px 61px, cover;
+}
+
+section:is(.title, .title-a) :is(h1, h2) {
+  max-width: 820px;
+  color: #ffffff;
+}
+
+section:is(.title, .title-a) .event {
+  right: 35px;
+  bottom: 12px;
+  color: #ffffff;
+}
+
+/* 表紙 B */
+section.title-b {
+  padding: 241px 80px 70px 50px;
+  color: var(--st-navy-text);
+  background-color: #ffffff;
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/title-b-background.jpg");
+  background-position: left 60px bottom 56px, center;
+  background-size: 252px 51px, cover;
+}
+
+section.title-b :is(h1, h2) {
+  max-width: 900px;
+  color: var(--st-navy-text);
+}
+
+section.title-b .name {
+  margin-top: 32px;
+}
+
+section.title-b .event {
+  right: 35px;
+  bottom: 14px;
+  color: #ffffff;
+}
+
+/* 表紙 C */
+section.title-c {
+  padding: 28px 80px 80px 50px;
+  color: var(--st-navy-text);
+  background-color: #ffffff;
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/title-c-background.jpg");
+  background-position: left 60px bottom 92px, center;
+  background-size: 252px 51px, cover;
+}
+
+section.title-c :is(h1, h2) {
+  max-width: 850px;
+  color: var(--st-navy-text);
+}
+
+section.title-c .name {
+  margin-top: 48px;
+}
+
+section.title-c .event {
+  top: 34px;
+  right: 50px;
+  max-width: 300px;
+  color: var(--st-navy-text);
+}
+
+/* 表紙 D */
+section.title-d {
+  padding: 387px 80px 40px 51px;
+  color: var(--st-navy-text);
+  background-color: #ffffff;
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/title-d-background.png");
+  background-position: right 35px top 88px, center;
+  background-size: 252px 51px, cover;
+}
+
+section.title-d :is(h1, h2) {
+  max-width: 880px;
+  color: var(--st-navy-text);
+}
+
+section.title-d .name {
+  margin-top: 22px;
+}
+
+section.title-d .event {
+  top: 155px;
+  right: 26px;
+  max-width: 470px;
+  color: var(--st-navy-text);
+}
+
+/* 中表紙 A1〜D2（短い指定は各パターンの1への互換エイリアス） */
+section:is(
+  .section,
+  .section-a,
+  .section-b,
+  .section-c,
+  .section-d,
+  .section-a1,
+  .section-a2,
+  .section-b1,
+  .section-b2,
+  .section-c1,
+  .section-c2,
+  .section-d1,
+  .section-d2
+) {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 35px top 23px, center;
+  background-size: 227px 46px, cover;
+  box-shadow: none;
+}
+
+section:is(
+  .section,
+  .section-a,
+  .section-b,
+  .section-c,
+  .section-d,
+  .section-a1,
+  .section-a2,
+  .section-b1,
+  .section-b2,
+  .section-c1,
+  .section-c2,
+  .section-d1,
+  .section-d2
+) footer {
+  display: none;
+}
+
+section:is(
+  .section,
+  .section-a,
+  .section-b,
+  .section-c,
+  .section-d,
+  .section-a1,
+  .section-a2,
+  .section-b1,
+  .section-b2,
+  .section-c1,
+  .section-c2,
+  .section-d1,
+  .section-d2
+) :is(h1, h2) {
+  max-width: 1000px;
+  margin: 0;
+  font-size: 36pt;
+}
+
+section:is(
+  .section,
+  .section-a,
+  .section-b,
+  .section-c,
+  .section-d,
+  .section-a1,
+  .section-a2,
+  .section-b1,
+  .section-b2,
+  .section-c1,
+  .section-c2,
+  .section-d1,
+  .section-d2
+) .section-number {
+  margin: 0 0 14px;
+  color: var(--st-blue);
+  font-family: var(--st-font-gothic-bold);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+section:is(.section, .section-a, .section-a1, .section-a2) {
+  justify-content: center;
+  padding: 80px 64px;
+}
+
+section:is(.section, .section-a, .section-a1) {
+  background-image: url("./assets/section-background.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+section.section-a2 {
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/section-a2-background.jpg");
+}
+
+section:is(.section-b, .section-b1, .section-b2) {
+  justify-content: flex-start;
+  padding: 126px 48px 70px;
+}
+
+section:is(.section-b, .section-b1) {
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/section-b-background.jpg");
+}
+
+section:is(.section-b, .section-b1)::before {
+  position: absolute;
+  z-index: 1;
+  top: 23px;
+  right: 35px;
+  display: block;
+  width: 227px;
+  height: 46px;
+  background: url("./assets/science-tokyo-logo.png") center / contain no-repeat;
+  content: "";
+}
+
+section.section-b2 {
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/section-b2-background.jpg");
+}
+
+section:is(.section-c, .section-c1, .section-c2) {
+  justify-content: flex-start;
+  padding: 462px 640px 70px 51px;
+}
+
+section:is(.section-c, .section-c1) {
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/graphic-background.jpg");
+}
+
+section.section-c2 {
+  background-image: url("./assets/section-c2-background.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+section:is(.section-c, .section-c1)::before {
+  position: absolute;
+  z-index: 1;
+  top: 23px;
+  right: 35px;
+  display: block;
+  width: 227px;
+  height: 46px;
+  background: url("./assets/science-tokyo-logo.png") center / contain no-repeat;
+  content: "";
+}
+
+section:is(.section-c, .section-c1)::after {
+  color: #ffffff;
+}
+
+section:is(.section-c, .section-c1, .section-c2) :is(h1, h2) {
+  max-width: 589px;
+}
+
+section:is(.section-d, .section-d1, .section-d2) {
+  justify-content: flex-start;
+  padding: 275px 60px 70px;
+}
+
+section:is(.section-d, .section-d1, .section-d2) :is(h1, h2) {
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+
+section:is(.section-d, .section-d1) {
+  background-image: url("./assets/closing-background.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+section.section-d2 {
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/section-d2-background.jpg");
+}
+
+/* 目次 */
+section.agenda {
+  padding-left: 32px;
+}
+
+section.agenda footer {
+  display: none;
+}
+
+section.agenda :is(h1, h2) {
+  font-size: 36pt;
+  font-weight: 700;
+}
+
+section.agenda ol {
+  margin: 70px 0 0 32px;
+  padding: 0;
+  list-style: none;
+  counter-reset: agenda;
+}
+
+section.agenda ol > li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--st-font-gothic-bold);
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1.2;
+  counter-increment: agenda;
+}
+
+section.agenda ol > li + li {
+  margin-top: 20px;
+}
+
+section.agenda ol > li::before {
+  color: var(--st-black);
+  font-family: var(--st-font-gothic-bold);
+  font-size: 24pt;
+  font-weight: 700;
+  content: counter(agenda) ".";
+}
+
+/* 汎用レイアウト */
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px;
+  width: 100%;
+}
+
+.two-columns > * {
+  min-width: 0;
+}
+
+.small {
+  font-size: 20px;
+}
+
+.muted {
+  color: var(--st-gray);
+}
