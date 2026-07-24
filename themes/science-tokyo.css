@@ -582,6 +582,17 @@ section.agenda ol > li::before {
 }
 
 /* 汎用レイアウト */
+img[alt~="center"] {
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+img[alt~="right"] {
+  float: right;
+  margin: 0 0 0.5em 1em;
+}
+
 .two-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

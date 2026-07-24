@@ -188,4 +188,7 @@ paginate: true
 <!-- _paginate: false -->
 ```
 
-画像は幅を指定できます：`![width:240px](./assets/science-tokyo-logo.png)`
+画像は幅と配置を指定できます。
+
+- 中央：`![center w:240](./assets/science-tokyo-logo.png)`
+- 右寄せ：`![right w:240](./assets/science-tokyo-logo.png)`
