@@ -1,0 +1,347 @@
+/* @theme science-tokyo-base */
+/* @auto-scaling true */
+
+@import "default";
+
+:root {
+  --st-base-font-size: 18pt;
+  --st-title-font-size: 2em;
+  --st-heading-font-size: 1.333333em;
+  --st-cover-title-font-size: 2.222222em;
+  --st-name-font-size: 1em;
+  --st-affiliation-font-size: 0.888889em;
+  --st-event-font-size: 0.777778em;
+  --st-code-font-size: 0.833333em;
+  --st-small-font-size: 0.833333em;
+  --st-footer-font-size: 0.583333em;
+  --st-font-gothic-regular: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
+  --st-font-gothic-medium: "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
+  --st-font-gothic-bold: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
+  --st-navy: #1c3077;
+  --st-navy-text: #1c3177;
+  --st-blue: #7f96c2;
+  --st-blue-pale: #dce2ed;
+  --st-blue-faint: #edf0f6;
+  --st-black: #111111;
+  --st-gray: #707070;
+  --st-red: #e97979;
+  --st-orange: #f8a088;
+  --st-yellow: #edc669;
+  --st-green: #81bd5f;
+  --st-teal: #59a36c;
+}
+
+section {
+  box-sizing: border-box;
+  width: 1280px;
+  height: 720px;
+  align-content: flex-start;
+  justify-content: flex-start;
+  padding: 28px 64px 64px 20px;
+  color: var(--st-black);
+  background-color: #ffffff;
+  background-repeat: no-repeat;
+  font-family: var(--st-font-gothic-medium);
+  font-size: var(--st-base-font-size);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+section::before {
+  display: none;
+}
+
+section::after {
+  position: absolute;
+  right: 18px;
+  bottom: 6px;
+  min-width: 2ch;
+  padding: 0;
+  color: var(--st-navy);
+  font-family: var(--st-font-gothic-regular);
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+  content: attr(data-marpit-pagination);
+}
+
+section > :is(h1, h2):first-child {
+  max-width: 900px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+h1,
+h2 {
+  margin: 0 0 30px;
+  color: var(--st-navy-text);
+  font-size: var(--st-title-font-size);
+}
+
+h3 {
+  margin: 8px 0 10px;
+  color: var(--st-navy-text);
+  font-size: var(--st-heading-font-size);
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+ul,
+ol {
+  margin: 12px 0 0;
+  padding-left: 1.35em;
+}
+
+li {
+  margin: 0.28em 0;
+}
+
+li::marker,
+strong {
+  color: var(--st-navy-text);
+}
+
+strong,
+b,
+.bold {
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+}
+
+a {
+  color: var(--st-navy-text);
+  text-decoration-color: var(--st-navy-text);
+  text-underline-offset: 0.15em;
+}
+
+code {
+  font-family: var(--st-font-gothic-medium);
+  font-weight: 500;
+  border-radius: 4px;
+  background: var(--st-blue-faint);
+  color: var(--st-navy-text);
+  font-size: 0.86em;
+}
+
+pre {
+  font-family: var(--st-font-gothic-medium);
+  font-weight: 500;
+  border-left: 8px solid var(--st-blue);
+  border-radius: 0;
+  background: #f6f7fa;
+  font-size: var(--st-code-font-size);
+  line-height: 1.4;
+}
+
+blockquote {
+  margin: 28px 0;
+  padding: 20px 28px;
+  border: 0;
+  border-left: 10px solid var(--st-blue);
+  background: var(--st-blue-faint);
+  color: var(--st-navy-text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1em;
+}
+
+th {
+  background: var(--st-navy);
+  color: #ffffff;
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+}
+
+td,
+th {
+  padding: 10px 14px;
+  border: 1px solid var(--st-blue);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--st-blue-faint);
+}
+
+footer {
+  position: absolute;
+  right: 58px;
+  bottom: 11px;
+  left: 64px;
+  color: var(--st-gray);
+  font-size: var(--st-footer-font-size);
+  line-height: 1;
+}
+
+/* 表紙 */
+section.title {
+  align-content: flex-start;
+  justify-content: flex-start;
+  background-repeat: no-repeat, no-repeat;
+  box-shadow: none;
+}
+
+section.title::after,
+section.title footer {
+  display: none;
+}
+
+section.title :is(h1, h2) {
+  margin: 0;
+  font-size: var(--st-cover-title-font-size);
+}
+
+section.title :is(.name, .affiliation) {
+  max-width: 670px;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+  font-family: var(--st-font-gothic-bold);
+  font-weight: 700;
+}
+
+section.title .name {
+  font-size: var(--st-name-font-size);
+  line-height: 1.35;
+}
+
+section.title .affiliation {
+  margin-top: 20px;
+  font-size: var(--st-affiliation-font-size);
+  line-height: 1.4;
+}
+
+section.title .event {
+  position: absolute;
+  margin: 0;
+  font-family: var(--st-font-gothic-bold);
+  font-size: var(--st-event-font-size);
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 中表紙 */
+section:is(.section-1, .section-2) {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 35px top 23px, center;
+  background-size: 227px 46px, cover;
+  box-shadow: none;
+}
+
+section:is(.section-1, .section-2) footer {
+  display: none;
+}
+
+section:is(.section-1, .section-2) :is(h1, h2) {
+  max-width: 1000px;
+  margin: 0;
+  font-size: var(--st-title-font-size);
+}
+
+section:is(.section-1, .section-2) .section-number {
+  margin: 0 0 14px;
+  color: var(--st-blue);
+  font-family: var(--st-font-gothic-bold);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* 目次 */
+section.agenda {
+  padding-left: 32px;
+  background-image: url("./assets/science-tokyo-logo.png");
+  background-position: right 35px top 23px;
+  background-size: 227px 46px;
+  box-shadow: inset -11px 0 var(--st-blue);
+}
+
+section.agenda footer {
+  display: none;
+}
+
+section.agenda :is(h1, h2) {
+  font-size: var(--st-title-font-size);
+  font-weight: 700;
+}
+
+section.agenda ol {
+  margin: 70px 0 0 32px;
+  padding: 0;
+  list-style: none;
+  counter-reset: agenda;
+}
+
+section.agenda ol > li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--st-font-gothic-bold);
+  font-size: var(--st-heading-font-size);
+  font-weight: 700;
+  line-height: 1.2;
+  counter-increment: agenda;
+}
+
+section.agenda ol > li + li {
+  margin-top: 20px;
+}
+
+section.agenda ol > li::before {
+  color: var(--st-black);
+  font-family: var(--st-font-gothic-bold);
+  font-size: 1em;
+  font-weight: 700;
+  content: counter(agenda) ".";
+}
+
+/* 汎用レイアウト */
+img[alt~="center"] {
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+img[alt~="right"] {
+  float: right;
+  margin: 0 0 0.5em 1em;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px;
+  width: 100%;
+}
+
+.two-columns > * {
+  min-width: 0;
+}
+
+.small {
+  font-size: var(--st-small-font-size);
+}
+
+.muted {
+  color: var(--st-gray);
+}

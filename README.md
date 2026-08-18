@@ -2,11 +2,13 @@
 
 東京科学大学（Science Tokyo）のデザインシステムで公開されている[パワーポイントテンプレート](https://design-system.isct.ac.jp/ja/application/powerpoint-templates)を参照して作成した、非公式のMarp用テーマとスターターデッキです。公式テンプレートの濃紺・サブカラー、游ゴシック、斜めのグラフィック、ロゴ配置をMarp向けに整理しています。
 
+公式テンプレートでは表紙と中表紙にA〜Dの4パターンがあり、異なるパターンを組み合わせないよう案内されています。本テーマでは取り違えを防ぐため、その選択をデッキ全体の`theme`として指定します。通常コンテンツのロゴとラインも選択したテーマに揃え、目次は公式テンプレートと同様に全テーマ共通です。
+
 ## 使い方
 
 ### 推奨：リポジトリ一式を使う
 
-このテーマはCSSのほかにロゴと背景画像を使用するため、`themes/science-tokyo.css`だけではなく`assets/`も必要です。最も簡単なのは、このリポジトリ一式を複製して使う方法です。
+このテーマはCSSのほかにロゴと背景画像を使用するため、`themes/`と`assets/`をセットで使用します。最も簡単なのは、このリポジトリ一式を複製する方法です。
 
 Node.js 20以降を用意し、依存パッケージをインストールします。
 
@@ -20,7 +22,7 @@ npm install
 npm run dev
 ```
 
-`sample.md`には、用意しているすべてのレイアウトとMarp記法を収録しています。新しい資料を作る場合は`sample.md`を複製し、不要なスライドを削除してください。このリポジトリにはMarp CLI用の`.marprc.yml`とVS Code用の`.vscode/settings.json`が含まれているため、追加のテーマ登録は不要です。
+`sample.md`はデザインAを使用し、用意しているすべてのスライド種別と主要なMarp記法を収録しています。新しい資料を作る場合は`sample.md`を複製し、不要なスライドを削除してください。
 
 複製した資料を`slides.md`とした場合は、次のように書き出せます。
 
@@ -37,6 +39,11 @@ npx marp slides.md --pptx --output slides.pptx
 project/
 ├── assets/
 ├── themes/
+│   ├── science-tokyo-base.css
+│   ├── science-tokyo-a.css
+│   ├── science-tokyo-b.css
+│   ├── science-tokyo-c.css
+│   ├── science-tokyo-d.css
 │   └── science-tokyo.css
 ├── .marprc.yml
 └── slides.md
@@ -54,72 +61,64 @@ options:
     breaks: false
 ```
 
-VS CodeのMarp拡張機能でプレビューする場合は、ワークスペースの`.vscode/settings.json`へ次を設定します。
+VS CodeのMarp拡張機能でプレビューする場合は、ワークスペースの`.vscode/settings.json`へ次を設定します。HTMLを有効にするため、信頼できるMarkdownだけを開いてください。
 
 ```json
 {
   "markdown.marp.themes": [
+    "./themes/science-tokyo-base.css",
+    "./themes/science-tokyo-a.css",
+    "./themes/science-tokyo-b.css",
+    "./themes/science-tokyo-c.css",
+    "./themes/science-tokyo-d.css",
     "./themes/science-tokyo.css"
   ],
-  "markdown.marp.enableHtml": true
+  "markdown.marp.html": "all"
 }
 ```
 
-[Marp Community Themesの導入説明](https://rnd195.github.io/marp-community-themes/installation.html)ではCSS単体の登録方法が紹介されていますが、このテーマでは`assets/`も一緒に配置してください。
+## デザインを選ぶ
 
-## サンプルの書き出し
-
-次のnpm scriptsは`sample.md`を`dist/`へ書き出します。
-
-```sh
-npm run build        # HTML
-npm run build:pdf    # PDF
-npm run build:pptx   # PowerPoint
-npm run build:images # スライドごとのPNG
-```
-
-HTMLの背景画像は外部ファイルとして参照されます。`npm run build`は必要な画像を`dist/assets/`へコピーするため、配布するときは`dist/sample.html`と`dist/assets/`を一緒に置いてください。
-
-自分で作成したMarkdownは、前節の`npx marp slides.md ...`のようにファイル名と出力先を指定してください。
-
-## Markdownの設定
-
-先頭のfront matterでテーマを指定します。
+先頭のfront matterで、デッキ全体に使用するデザインを指定します。
 
 ```yaml
 ---
 marp: true
-theme: science-tokyo
+theme: science-tokyo-a
 size: 16:9
 paginate: true
 ---
 ```
 
-`theme: science-tokyo`は、`.marprc.yml`の`themeSet`またはVS Codeの`markdown.marp.themes`によって登録されたテーマ名を指定しています。
+選択できるテーマは次のとおりです。
 
-## 用意しているレイアウト
+- `science-tokyo-a`：デザインA（通常コンテンツは横ロゴ＋右ライン）
+- `science-tokyo-b`：デザインB（通常コンテンツは縦ロゴ＋右ライン）
+- `science-tokyo-c`：デザインC（通常コンテンツは横ロゴ＋上ライン）
+- `science-tokyo-d`：デザインD（通常コンテンツは縦ロゴ＋上ライン）
+- `science-tokyo`：`science-tokyo-a`のエイリアス（従来のテーマ名）
 
-- コンテンツA（横ロゴ＋右ライン）：指定なし、または`<!-- _class: content-a -->`
-- コンテンツB（縦ロゴ＋右ライン）：`<!-- _class: content-b -->`
-- コンテンツC（横ロゴ＋上ライン）：`<!-- _class: content-c -->`
-- コンテンツD（縦ロゴ＋上ライン）：`<!-- _class: content-d -->`
-- 表紙A：`<!-- _class: title-a -->`（従来の`title`もAとして使用可能）
-- 表紙B：`<!-- _class: title-b -->`
-- 表紙C：`<!-- _class: title-c -->`
-- 表紙D：`<!-- _class: title-d -->`
-- 中表紙A1：`<!-- _class: section-a1 -->`
-- 中表紙A2：`<!-- _class: section-a2 -->`
-- 中表紙B1：`<!-- _class: section-b1 -->`
-- 中表紙B2：`<!-- _class: section-b2 -->`
-- 中表紙C1：`<!-- _class: section-c1 -->`
-- 中表紙C2：`<!-- _class: section-c2 -->`
-- 中表紙D1：`<!-- _class: section-d1 -->`
-- 中表紙D2：`<!-- _class: section-d2 -->`
-- 目次（全パターン共通）：`<!-- _class: agenda -->`
+A〜Dを変更するときは`theme`だけを書き換えます。スライドごとに異なるデザインを指定することは想定していません。
 
-表紙は、タイトル・氏名・役職／所属・イベント名／日付を独立した要素として記述します。サブタイトル要素は設けていません。
+`science-tokyo-base`は各テーマから読み込む内部テーマです。直接指定しないでください。また、`science-tokyo`の互換対象はテーマ名だけです。旧レイアウトclassを使用している資料は、たとえばデザインBなら`theme: science-tokyo-b`を選び、`title-b`を`title`、`content-b`を`content`、`section-b1`と`section-b2`を`section-1`と`section-2`へ変更してください。
+
+## スライド種別を指定する
+
+各スライドでは、A〜Dではなくスライドの役割を`_class`で指定します。
+
+- 表紙：`<!-- _class: title -->`
+- 目次：`<!-- _class: agenda -->`
+- 中表紙1：`<!-- _class: section-1 -->`
+- 中表紙2：`<!-- _class: section-2 -->`
+- 通常コンテンツ：`<!-- _class: content -->`
+
+通常コンテンツは`_class`を省略しても同じ表示になりますが、スライドの役割を明確にするため明示を推奨します。`_class`は指定した1枚だけに適用されます。
+
+表紙は、タイトル・氏名・役職／所属・イベント名／日付を独立した要素として記述します。
 
 ```html
+<!-- _class: title -->
+
 # 発表タイトル
 
 <p class="name">氏名</p>
@@ -138,11 +137,33 @@ paginate: true
 </div>
 ```
 
-表紙・中表紙・目次・通常コンテンツのいずれでも、`#`（h1）と`##`（h2）は同じタイトルスタイルになります。通常コンテンツの`###`（h3）は24pt・Boldのサブタイトル、本文は18pt・Mediumです。
+## フォントサイズを調整する
 
-表紙4パターン、中表紙8パターン、共通の目次、コンテンツ4パターンを`sample.md`へ集約しています。PNGへ書き出す場合は`npm run build:images`を実行してください。互換用の`section`、`section-a`〜`section-d`は、それぞれA1〜D1として使用できます。
+既定値は大学配布PowerPointの設定に合わせ、通常タイトル36pt、見出し24pt、本文18ptです。表紙タイトルは40ptです。
 
-元PowerPointのコンテンツページは8枚ありますが、構造は「横ロゴ／縦ロゴ」と「右ライン／上ライン」を組み合わせた4種類です。各種類に見出し用と本文用の作例が1枚ずつあるため8枚に見えますが、Marpでは見出しと本文を同じクラス内で扱います。
+会場や投影環境に合わせて基準サイズを変更する場合は、front matterの`style`で`--st-base-font-size`を上書きします。
+
+```yaml
+style: |
+  :root {
+    --st-base-font-size: 22pt;
+  }
+```
+
+タイトル、見出し、表、コード、ページ番号なども基準サイズとの比率を保って拡大・縮小します。サイズを大きくした場合は、書き出す前に各スライドから内容がはみ出していないことを確認してください。
+
+## サンプルの書き出し
+
+次のnpm scriptsは`sample.md`を`dist/`へ書き出します。
+
+```sh
+npm run build        # HTML
+npm run build:pdf    # PDF
+npm run build:pptx   # PowerPoint
+npm run build:images # スライドごとのPNG
+```
+
+HTMLの背景画像は外部ファイルとして参照されます。`npm run build`は必要な画像を`dist/assets/`へコピーするため、配布するときは`dist/sample.html`と`dist/assets/`を一緒に置いてください。
 
 ## 利用条件
 

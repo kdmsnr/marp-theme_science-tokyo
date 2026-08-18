@@ -1,6 +1,11 @@
 {
   "markdown.marp.themes": [
+    "./themes/science-tokyo-base.css",
+    "./themes/science-tokyo-a.css",
+    "./themes/science-tokyo-b.css",
+    "./themes/science-tokyo-c.css",
+    "./themes/science-tokyo-d.css",
     "./themes/science-tokyo.css"
   ],
-  "markdown.marp.enableHtml": true
+  "markdown.marp.html": "all"
 }

@@ -1,0 +1,58 @@
+/* @theme science-tokyo-d */
+
+@import "science-tokyo-base";
+
+section {
+  background-image: url("./assets/science-tokyo-logo-stacked.png");
+  background-position: right 35px top 23px;
+  background-size: 143px 68px;
+  box-shadow: inset 0 9px var(--st-blue);
+}
+
+section.title {
+  padding: 387px 80px 40px 51px;
+  color: var(--st-navy-text);
+  background-color: #ffffff;
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/title-d-background.png");
+  background-position: right 35px top 88px, center;
+  background-size: 252px 51px, cover;
+}
+
+section.title :is(h1, h2) {
+  max-width: 880px;
+  color: var(--st-navy-text);
+}
+
+section.title .name {
+  margin-top: 22px;
+}
+
+section.title .event {
+  top: 155px;
+  right: 26px;
+  bottom: auto;
+  left: auto;
+  max-width: 470px;
+  color: var(--st-navy-text);
+}
+
+section:is(.section-1, .section-2) {
+  justify-content: flex-start;
+  padding: 275px 60px 70px;
+}
+
+section:is(.section-1, .section-2) :is(h1, h2) {
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+
+section.section-1 {
+  background-image: url("./assets/closing-background.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+section.section-2 {
+  background-image: url("./assets/science-tokyo-logo.png"), url("./assets/section-d2-background.jpg");
+}
