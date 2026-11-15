@@ -6,7 +6,7 @@
 :root {
   --st-base-font-size: 18pt;
   --st-title-font-size: 36pt;
-  --st-heading-font-size: 24pt;
+  --st-heading-font-size: 28pt;
   --st-cover-title-font-size: 40pt;
   --st-font-gothic-regular: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
   --st-font-gothic-medium: "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic";
@@ -62,8 +62,12 @@ section::after {
   content: attr(data-marpit-pagination);
 }
 
-section > :is(h1, h2):first-child {
+section > h1:first-child {
   max-width: 900px;
+}
+
+section > h2:first-child {
+  max-width: 980px;
 }
 
 h1,
@@ -77,9 +81,16 @@ h3 {
 
 h1,
 h2 {
-  margin: 0 0 30px;
   color: var(--st-navy-text);
   font-size: var(--st-title-font-size);
+}
+
+h1 {
+  margin: 0 0 30px;
+}
+
+h2 {
+  margin: 0;
 }
 
 h3 {
@@ -112,6 +123,10 @@ b,
 .bold {
   font-family: var(--st-font-gothic-bold);
   font-weight: 700;
+}
+
+em {
+  font-size: 1.05em;
 }
 
 a {
